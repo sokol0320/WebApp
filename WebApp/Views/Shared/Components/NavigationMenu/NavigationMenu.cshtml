@@ -1,0 +1,22 @@
+﻿@using WebApp.Entities
+
+<div class="navbar-nav ms-auto py-0">
+    @foreach (Navigate navElement in Model)
+    {
+        @if(navElement.ParentID == null && navElement.Childs.Count == 0)
+        {
+            <a href="@navElement.Href" class="nav-item nav-link active">@navElement.Title</a>
+        } else
+        {
+            <div class="nav-item dropdown">
+                <a href="@navElement.Href" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">@navElement.Title</a>
+                <div class="dropdown-menu m-0">
+                    @foreach (Navigate oneChild in navElement.Childs)
+                    {
+                        <a href="@oneChild.Href" class="dropdown-item">@oneChild.Title</a>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
